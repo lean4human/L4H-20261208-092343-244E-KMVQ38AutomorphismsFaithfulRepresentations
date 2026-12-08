@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-092343-244E-KMVQ38AutomorphismsFaithfulRepresentations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every field $K$ and every finite-dimensional perfect evolution $K$-algebra $A$, is $\\operatorname{Aut}_K(A)=\\{1\\}$ equivalent to the nonexistence of a faithful associative commutative representation of $A$?\n\nHere $\\operatorname{Aut}_K(A)$ is the group of all $K$-linear multiplicative bijections $A\\to A$. A faithful associative commutative representation consists of a commutative associative $K$-algebra $B$ with a $K$-linear multiplicative involution $b\\mapsto b^*$, a tuple $\\lambda=(\\lambda_0,\\lambda_1,\\lambda_2,\\lambda_3)\\in K^4$, and an injective $K$-linear map $\\rho\\colon A\\to B$ satisfying\n\n$$\n\\rho(xy)=p_\\lambda\\bigl(\\rho(x),\\rho(y)\\bigr)\\qquad\\text{for all ordered pairs }(x,y)\\in A\\times A,\n$$\n\nThe product in the representation law is\n\n$$\np_\\lambda(u,v)=\\lambda_0 uv+\\lambda_1 uv^*+\\lambda_2 u^*v+\\lambda_3 u^*v^*.\n$$\n\nThe coefficients may be chosen independently. Nonexistence excludes an injective representation for every $B$, every involution and every coefficient tuple.",
+          "title": "Kaygorodov–Martín González–Viruel Question 38 (second part) on automorphisms and faithful associative commutative representations",
+          "value": "The question asks whether the ordinary symmetry group detects the absence of embeddings that realize the evolution product by four bilinear terms in an algebra with involution."
+        },
+        "zh": {
+          "statement": "对任意域 $K$ 上的任意有限维完美演化 $K$-代数 $A$，$\\operatorname{Aut}_K(A)=\\{1\\}$ 是否等价于 $A$ 不存在忠实结合交换表示？\n\n这里 $\\operatorname{Aut}_K(A)$ 是 $A\\to A$ 的所有保持乘法的 $K$-线性双射组成的群。忠实结合交换表示由带 $K$-线性乘法对合 $b\\mapsto b^*$ 的结合交换 $K$-代数 $B$、系数四元组 $\\lambda=(\\lambda_0,\\lambda_1,\\lambda_2,\\lambda_3)\\in K^4$ 和单射 $K$-线性映射 $\\rho\\colon A\\to B$ 给出，且满足\n\n$$\n\\rho(xy)=p_\\lambda\\bigl(\\rho(x),\\rho(y)\\bigr)\\qquad\\text{对所有有序对 }(x,y)\\in A\\times A,\n$$\n\n表示恒等式使用的乘积为\n\n$$\np_\\lambda(u,v)=\\lambda_0 uv+\\lambda_1 uv^*+\\lambda_2 u^*v+\\lambda_3 u^*v^*.\n$$\n\n四个系数可以独立选取。不存在忠实表示是指对每个 $B$、每个对合和每组系数，都没有这样的单射表示。",
+          "title": "Kaygorodov、Martín González 与 Viruel 第 38 问第二问：完美演化代数的自同构与忠实结合交换表示",
+          "value": "此问考察基域上的自同构群能否判定带对合代数中由四项双线性公式实现的乘法嵌入是否存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.5, Question 38 (Hopf algebras and representations), p. 25, second interrogative. Definitions and notation in §1.1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel ask for the equivalence in arbitrary finite dimension and cite [8] for dimension two. Cabrera Casado, Cardoso Gonçalves, Gonçalves, Martín Barquero, Martín González and Ruiz Campos give the four-coefficient law and universal properties in Definitions 3.1–3.2 and §4, state the two-dimensional equivalence in Theorems 3.17 and 3.20, and prove the nonrepresentability of A_{3,α} in Theorem 3.10. The closing paragraph of §4 uses restriction to such a subalgebra to obstruct faithful representations in larger dimension. TrureTuring's RepresentationAutomorphismRefutation.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes the arbitrary-finite-dimensional equivalence. Its three-dimensional perfect algebra over the two-element field has a nonidentity automorphism and a copy of A_{3,1}. The Lean proof reestablishes the characteristic-two obstruction for all choices of the four coefficients and every associative commutative target with involution.",
+        "revision": "be0dc4d874e73e4cf00be1a0f0956a5f25c095c6",
+        "sha256": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c"
+      },
+      "state": "preparing",
+      "target_digest": "317d81eb33f192c4bf34944b39732478246bc27893f0e02f7ee921bbc67b3845"
+    }
+  }
 }
