@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Arbitrary characteristic and finite dimension. The counterexample has dimension three and characteristic two.",
+      "clause": "perfect_evolution_algebras",
+      "conclusion": "These hypotheses delimit the universal equivalence at lines 37–41.",
+      "definitions": "A natural basis has vanishing mixed products. The square is the K-linear span of all two-factor products.",
+      "dependencies": "Mathlib Field, Module.Basis, FiniteDimensional, LinearMap and Submodule.span.",
+      "hypotheses": "Commutativity, a natural basis and equality of the square with the whole source.",
+      "nonvacuity": "The three displayed basis squares in the counterexample span its source.",
+      "quantifiers": "Every field K and every finite-dimensional K-vector space V with a bilinear product.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel, §1.1 and the opening of Question 38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group consists of automorphisms over K, the K-points of the affine group scheme.",
+      "clause": "ordinary_automorphisms",
+      "conclusion": "TrivialAut is the left side of the equivalence.",
+      "definitions": "Multiplication preservation is pointwise on all source pairs. Triviality says each such equivalence equals the identity.",
+      "dependencies": "Mathlib LinearEquiv packages the linear bijection and its inverse. Multiplication preservation is checked on the forward map.",
+      "hypotheses": "The product and linear structure are those of the quantified source.",
+      "nonvacuity": "In the F₂ witness the first two basis elements are interchanged by a multiplicative linear equivalence.",
+      "quantifiers": "Every K-linear equivalence from the source to itself.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel distinguish the group and group scheme in §1.1 and in the two sentences of Question 38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonunital, nonreduced and infinite-dimensional targets are included. The identity involution and unequal middle coefficients are allowed.",
+      "clause": "ordered_representation",
+      "conclusion": "NoFaithfulRepresentation excludes all maps with these properties.",
+      "definitions": "The involution is K-linear and multiplicative and squares to the identity. The ordered product uses uv, uv*, u*v and u*v* with independent coefficients.",
+      "dependencies": "Mathlib NonUnitalCommRing, Module, IsScalarTower, SMulCommClass and NonUnitalAlgHom.",
+      "hypotheses": "A faithful map is injective and satisfies the law for every ordered pair. The scalar compatibility instances express K-bilinearity of target multiplication.",
+      "nonvacuity": "The coordinatewise K-algebra K² with identity involution and p(u,v)=uv supplies a faithful representation of the corresponding perfect evolution algebra.",
+      "quantifiers": "Every target commutative associative K-algebra, coefficient quadruple, involution and K-linear map from the source.",
+      "scope_and_credit": "Cabrera Casado, Cardoso Gonçalves, Gonçalves, Martín Barquero, Martín González and Ruiz Campos, arXiv:2407.15769v2, Definitions 3.1–3.2 and §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source's finite-dimensional convention applies. The witness excludes representations in every target universe, with the registered disproof using universe zero.",
+      "clause": "equivalence",
+      "conclusion": "The formal target asks both directions. The checked disproof refutes the implication from nonexistence to triviality.",
+      "definitions": "The equivalence connects ordinary automorphism-group triviality and universal nonexistence of an injective representation.",
+      "dependencies": "The target imports Mathlib. The checked disproof calls RepresentationAutomorphismRefutation.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Field, finite-dimensional source, evolution product and perfection.",
+      "nonvacuity": "The F₂ witness satisfies the source hypotheses, has a nonidentity automorphism and excludes every coefficient quadruple.",
+      "quantifiers": "The equivalence is required for every field and perfect finite-dimensional evolution algebra in Type 0. The representation predicate is instantiated at target universe zero.",
+      "scope_and_credit": "Question 38, second interrogative, arXiv:2610.22248v1, §2.2.5, p. 25. The survey cites Cabrera Casado et al. for dimension two. Their Theorem 3.10 and the restriction in §4 underlie the witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e528f432355d409c1de60f78502ed2e3342896e2f5248cd5322f257945cec45b",
+  "repository": "lean4human/L4H-20261208-092343-244E-KMVQ38AutomorphismsFaithfulRepresentations",
+  "reviewer_operation": "site-review-ggHhezuDhnKgR1pcX1NYkmiEnjFw6K8DbWpTym76Ke4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 38 inherits arbitrary finite dimension and perfection from its opening clause and §1.1. The plain Aut symbol in its second interrogative means K-points by §1.1. Lines 6–20 and 37–41 preserve the natural basis, perfection, base-field automorphisms and both directions of the proposed equivalence. Lines 23–34 preserve the independent coefficients and all ordered products in the representation law of the cited [8], and express faithfulness by injectivity. The Type 0 universe convention is explicit in the frozen assumptions. The fixed disproof uses a three-dimensional algebra over F₂ with no faithful representation even across larger target universes. The two-dimensional equivalence is attributed to its stated source, whose Table 2 uses scalar extension. The Hopf algebra comparison in the first interrogative has a separate target.",
+  "source_digest": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c",
+  "target_id": "proposition"
+}

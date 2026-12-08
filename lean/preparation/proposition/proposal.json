@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An evolution algebra admits a natural basis $(e_i)$ with $e_i e_j=0$ when $i\\ne j$. Perfection means $A^2=\\operatorname{span}_K\\{xy\\mid x,y\\in A\\}=A$.",
+      "id": "perfect_evolution_algebras",
+      "lean_fragment": "def KMVQuestion38.IsEvolutionAlgebra {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (mul : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, mul x y = mul y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → mul (b i) (b j) = 0\n\n/-- The span of all pairwise products. -/\ndef KMVQuestion38.square {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (mul : V →ₗ[K] V →ₗ[K] V) : Submodule K V :=\n  Submodule.span K {z | ∃ x y, mul x y = z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{Aut}_K(A)$ is the group of all $K$-linear multiplicative bijections $A\\to A$.",
+      "id": "ordinary_automorphisms",
+      "lean_fragment": "def KMVQuestion38.TrivialAut {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (mul : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ g : V ≃ₗ[K] V, (∀ x y, g (mul x y) = mul (g x) (g y)) →\n    g = LinearEquiv.refl K V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_\\lambda(u,v)=\\lambda_0 uv+\\lambda_1 uv^*+\\lambda_2 u^*v+\\lambda_3 u^*v^*.",
+      "id": "ordered_representation",
+      "lean_fragment": "def KMVQuestion38.pProduct {K : Type} {B : Type*} [Field K] [NonUnitalCommRing B] [Module K B]\n    (p : Fin 4 → K) (star : B →ₙₐ[K] B) (x y : B) : B :=\n  p 0 • (x * y) + p 1 • (x * star y) + p 2 • (star x * y) + p 3 • (star x * star y)\n\n/-- Every commutative associative target, coefficient tuple, and involution is quantified. -/\ndef KMVQuestion38.NoFaithfulRepresentation.{w} {K V : Type}\n    [Field K] [AddCommGroup V] [Module K V] (mul : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ (B : Type w) [NonUnitalCommRing B] [Module K B]\n    [IsScalarTower K B B] [SMulCommClass K B B]\n    (p : Fin 4 → K) (star : B →ₙₐ[K] B), Function.Involutive star →\n    ∀ ρ : V →ₗ[K] B, Function.Injective ρ →\n      (∀ x y, ρ (mul x y) = KMVQuestion38.pProduct p star (ρ x) (ρ y)) → False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every field $K$ and every finite-dimensional perfect evolution $K$-algebra $A$, is $\\operatorname{Aut}_K(A)=\\{1\\}$ equivalent to the nonexistence of a faithful associative commutative representation of $A$?",
+      "id": "equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K V : Type) [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]\n    (mul : V →ₗ[K] V →ₗ[K] V),\n    KMVQuestion38.IsEvolutionAlgebra mul → KMVQuestion38.square mul = ⊤ →\n    (KMVQuestion38.TrivialAut mul ↔ KMVQuestion38.NoFaithfulRepresentation.{0} mul)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-be0dc4d874e73e4cf00be1a0f0956a5f25c095c6",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both implications across all base fields and finite dimensions in Type 0 and quantifies over all ordered coefficient tuples.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel ask this in Question 38 of arXiv:2610.22248v1, dated 15 October 2026. Cabrera Casado and coauthors supply the representation framework and the A₃,α obstruction in arXiv:2407.15769v2. The fixed TrureTuring refutation combines this obstruction in characteristic two with a perfect three-dimensional witness.",
+      "motivation": "The authors ask whether the ordinary symmetry group detects the absence of injective representations using a four-term multiplication in an associative commutative algebra with involution.",
+      "statement": "For every field $K$ and every finite-dimensional perfect evolution $K$-algebra $A$, is $\\operatorname{Aut}_K(A)=\\{1\\}$ equivalent to the nonexistence of a faithful associative commutative representation of $A$?\n\nHere $\\operatorname{Aut}_K(A)$ is the group of all $K$-linear multiplicative bijections $A\\to A$. A faithful associative commutative representation consists of a commutative associative $K$-algebra $B$ with a $K$-linear multiplicative involution $b\\mapsto b^*$, a tuple $\\lambda=(\\lambda_0,\\lambda_1,\\lambda_2,\\lambda_3)\\in K^4$, and an injective $K$-linear map $\\rho\\colon A\\to B$ satisfying\n\n$$\n\\rho(xy)=p_\\lambda\\bigl(\\rho(x),\\rho(y)\\bigr)\\qquad\\text{for all ordered pairs }(x,y)\\in A\\times A,\n$$\n\nThe product in the representation law is\n\n$$\np_\\lambda(u,v)=\\lambda_0 uv+\\lambda_1 uv^*+\\lambda_2 u^*v+\\lambda_3 u^*v^*.\n$$\n\nThe coefficients may be chosen independently. Nonexistence excludes an injective representation for every $B$, every involution and every coefficient tuple.",
+      "title": "Kaygorodov–Martín González–Viruel Question 38 (second part) on automorphisms and faithful associative commutative representations"
+    },
+    "zh": {
+      "contribution": "Lean 目标在 Type 0 中形式化任意基域与任意有限维数上的两个蕴含方向，并量化所有有序系数四元组。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 在 2026 年 10 月 15 日发布的 arXiv:2610.22248v1 第 38 问中提出此问。Cabrera Casado 等人在 arXiv:2407.15769v2 中给出表示框架与 A₃,α 的表示阻碍。固定版本的 TrureTuring 否证将特征二下的阻碍用于三维完美反例。",
+      "motivation": "作者问，基域上的普通自同构群能否判定带对合的结合交换代数中是否存在通过四项乘法公式实现的单射表示。",
+      "statement": "对任意域 $K$ 上的任意有限维完美演化 $K$-代数 $A$，$\\operatorname{Aut}_K(A)=\\{1\\}$ 是否等价于 $A$ 不存在忠实结合交换表示？\n\n这里 $\\operatorname{Aut}_K(A)$ 是 $A\\to A$ 的所有保持乘法的 $K$-线性双射组成的群。忠实结合交换表示由带 $K$-线性乘法对合 $b\\mapsto b^*$ 的结合交换 $K$-代数 $B$、系数四元组 $\\lambda=(\\lambda_0,\\lambda_1,\\lambda_2,\\lambda_3)\\in K^4$ 和单射 $K$-线性映射 $\\rho\\colon A\\to B$ 给出，且满足\n\n$$\n\\rho(xy)=p_\\lambda\\bigl(\\rho(x),\\rho(y)\\bigr)\\qquad\\text{对所有有序对 }(x,y)\\in A\\times A,\n$$\n\n表示恒等式使用的乘积为\n\n$$\np_\\lambda(u,v)=\\lambda_0 uv+\\lambda_1 uv^*+\\lambda_2 u^*v+\\lambda_3 u^*v^*.\n$$\n\n四个系数可以独立选取。不存在忠实表示是指对每个 $B$、每个对合和每组系数，都没有这样的单射表示。",
+      "title": "Kaygorodov、Martín González 与 Viruel 第 38 问第二问：完美演化代数的自同构与忠实结合交换表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-092343-244E-KMVQ38AutomorphismsFaithfulRepresentations",
+  "review_scope": {
+    "boundary_cases": "The base field has arbitrary characteristic. Injectivity is tested for all targets, including nonunital and nonreduced ones, and every independently chosen ordered coefficient tuple.",
+    "correspondence": {
+      "conclusion": "The ordinary automorphism group is trivial if and only if there is no faithful associative commutative representation.",
+      "correspondence": "The frozen English manuscript and bilingual publication content agree with the target. The representation law holds on all ordered pairs, and the nonexistence quantifier includes every coefficient tuple and involution.",
+      "definitions": "Section 1.1 supplies the natural basis, perfection and base-field automorphism conventions. Cabrera Casado et al., arXiv:2407.15769v2, Definitions 3.1–3.2 and §4 supply the four-coefficient representation law.",
+      "hypotheses": "Arbitrary field and characteristic, finite dimension, commutative bilinear evolution product and A² = A.",
+      "reviewer": "site-review-ggHhezuDhnKgR1pcX1NYkmiEnjFw6K8DbWpTym76Ke4",
+      "scope": "The second interrogative concerns the base-field automorphism group. The first interrogative concerns the faithful tight universal p-algebra and the Hopf algebra of the automorphism functor.",
+      "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.2.5, Question 38, p. 25, second interrogative."
+    },
+    "dependencies": "Lean v4.35.0 toolchain environment with Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The separate disproof imports the fixed TrureTuring declaration and the frozen target.",
+    "domains": "Fields, source vector spaces and representation targets are in Type 0 in the frozen proposition. Source dimension is finite and target dimension is unrestricted.",
+    "nonvacuity": "Over F₂ the perfect three-dimensional source has a nontrivial transposition. The representation equations on its A₃,₁ subalgebra force the image of a nonzero element to vanish.",
+    "preparer": "site-publication-be0dc4d874e73e4cf00be1a0f0956a5f25c095c6",
+    "reviewer": "site-review-ggHhezuDhnKgR1pcX1NYkmiEnjFw6K8DbWpTym76Ke4",
+    "source_sha256": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c",
+    "target_digest": "317d81eb33f192c4bf34944b39732478246bc27893f0e02f7ee921bbc67b3845"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.5, Question 38 (Hopf algebras and representations), p. 25, second interrogative. Definitions and notation in §1.1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel ask for the equivalence in arbitrary finite dimension and cite [8] for dimension two. Cabrera Casado, Cardoso Gonçalves, Gonçalves, Martín Barquero, Martín González and Ruiz Campos give the four-coefficient law and universal properties in Definitions 3.1–3.2 and §4, state the two-dimensional equivalence in Theorems 3.17 and 3.20, and prove the nonrepresentability of A_{3,α} in Theorem 3.10. The closing paragraph of §4 uses restriction to such a subalgebra to obstruct faithful representations in larger dimension. TrureTuring's RepresentationAutomorphismRefutation.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes the arbitrary-finite-dimensional equivalence. Its three-dimensional perfect algebra over the two-element field has a nonidentity automorphism and a copy of A_{3,1}. The Lean proof reestablishes the characteristic-two obstruction for all choices of the four coefficients and every associative commutative target with involution.",
+    "revision": "be0dc4d874e73e4cf00be1a0f0956a5f25c095c6",
+    "sha256": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c"
+  },
+  "source_digest": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c",
+  "sources": {
+    "README.md": {
+      "sha256": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Algebra.Hom\nimport Mathlib.LinearAlgebra.Basis.Defs\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\n\n/-- A commutative bilinear product admitting a natural basis. -/\ndef KMVQuestion38.IsEvolutionAlgebra {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (mul : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  (∀ x y, mul x y = mul y x) ∧\n    ∃ (ι : Type) (b : Module.Basis ι K V), ∀ i j, i ≠ j → mul (b i) (b j) = 0\n\n/-- The span of all pairwise products. -/\ndef KMVQuestion38.square {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (mul : V →ₗ[K] V →ₗ[K] V) : Submodule K V :=\n  Submodule.span K {z | ∃ x y, mul x y = z}\n\n/-- The ordinary automorphism group over the base field is trivial. -/\ndef KMVQuestion38.TrivialAut {K V : Type} [Field K] [AddCommGroup V] [Module K V]\n    (mul : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ g : V ≃ₗ[K] V, (∀ x y, g (mul x y) = mul (g x) (g y)) →\n    g = LinearEquiv.refl K V\n\n/-- The product used to evaluate the representation in an algebra with involution. -/\ndef KMVQuestion38.pProduct {K : Type} {B : Type*} [Field K] [NonUnitalCommRing B] [Module K B]\n    (p : Fin 4 → K) (star : B →ₙₐ[K] B) (x y : B) : B :=\n  p 0 • (x * y) + p 1 • (x * star y) + p 2 • (star x * y) + p 3 • (star x * star y)\n\n/-- Every commutative associative target, coefficient tuple, and involution is quantified. -/\ndef KMVQuestion38.NoFaithfulRepresentation.{w} {K V : Type}\n    [Field K] [AddCommGroup V] [Module K V] (mul : V →ₗ[K] V →ₗ[K] V) : Prop :=\n  ∀ (B : Type w) [NonUnitalCommRing B] [Module K B]\n    [IsScalarTower K B B] [SMulCommClass K B B]\n    (p : Fin 4 → K) (star : B →ₙₐ[K] B), Function.Involutive star →\n    ∀ ρ : V →ₗ[K] B, Function.Injective ρ →\n      (∀ x y, ρ (mul x y) = KMVQuestion38.pProduct p star (ρ x) (ρ y)) → False\n\n/-- Question 38, second interrogative, arXiv:2610.22248v1, §2.2.5, p. 25. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K V : Type) [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]\n    (mul : V →ₗ[K] V →ₗ[K] V),\n    KMVQuestion38.IsEvolutionAlgebra mul → KMVQuestion38.square mul = ⊤ →\n    (KMVQuestion38.TrivialAut mul ↔ KMVQuestion38.NoFaithfulRepresentation.{0} mul)\n",
+    "state": "preparing",
+    "target_digest": "317d81eb33f192c4bf34944b39732478246bc27893f0e02f7ee921bbc67b3845"
+  },
+  "target_id": "proposition"
+}
