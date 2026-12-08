@@ -24,6 +24,30 @@
           "value": "此问考察基域上的自同构群能否判定带对合代数中由四项双线性公式实现的乘法嵌入是否存在。"
         }
       },
+      "review": {
+        "boundary_cases": "The base field has arbitrary characteristic. Injectivity is tested for all targets, including nonunital and nonreduced ones, and every independently chosen ordered coefficient tuple.",
+        "correspondence": {
+          "conclusion": "The ordinary automorphism group is trivial if and only if there is no faithful associative commutative representation.",
+          "correspondence": "The frozen English manuscript and bilingual publication content agree with the target. The representation law holds on all ordered pairs, and the nonexistence quantifier includes every coefficient tuple and involution.",
+          "definitions": "Section 1.1 supplies the natural basis, perfection and base-field automorphism conventions. Cabrera Casado et al., arXiv:2407.15769v2, Definitions 3.1–3.2 and §4 supply the four-coefficient representation law.",
+          "hypotheses": "Arbitrary field and characteristic, finite dimension, commutative bilinear evolution product and A² = A.",
+          "reviewer": "site-review-ggHhezuDhnKgR1pcX1NYkmiEnjFw6K8DbWpTym76Ke4",
+          "scope": "The second interrogative concerns the base-field automorphism group. The first interrogative concerns the faithful tight universal p-algebra and the Hopf algebra of the automorphism functor.",
+          "source_statement": "Kaygorodov, Martín González and Viruel, arXiv:2610.22248v1, §2.2.5, Question 38, p. 25, second interrogative."
+        },
+        "dependencies": "Lean v4.35.0 toolchain environment with Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The separate disproof imports the fixed TrureTuring declaration and the frozen target.",
+        "domains": "Fields, source vector spaces and representation targets are in Type 0 in the frozen proposition. Source dimension is finite and target dimension is unrestricted.",
+        "evidence": {
+          "audit_sha256": "b34779bc38d81147d14afffe5a52f3ab4f769c075b4e17ec0199ecd378b48f50",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e528f432355d409c1de60f78502ed2e3342896e2f5248cd5322f257945cec45b"
+        },
+        "nonvacuity": "Over F₂ the perfect three-dimensional source has a nontrivial transposition. The representation equations on its A₃,₁ subalgebra force the image of a nonzero element to vanish.",
+        "preparer": "site-publication-be0dc4d874e73e4cf00be1a0f0956a5f25c095c6",
+        "reviewer": "site-review-ggHhezuDhnKgR1pcX1NYkmiEnjFw6K8DbWpTym76Ke4",
+        "source_sha256": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c",
+        "target_digest": "317d81eb33f192c4bf34944b39732478246bc27893f0e02f7ee921bbc67b3845"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "be0dc4d874e73e4cf00be1a0f0956a5f25c095c6",
         "sha256": "746cce29ec18c895e122b01e980e132f28d0953fd3b7d7b09b8323bd0990141c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "317d81eb33f192c4bf34944b39732478246bc27893f0e02f7ee921bbc67b3845"
     }
   }
